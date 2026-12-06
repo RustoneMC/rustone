@@ -1,0 +1,56 @@
+# Manual reference values for COMPARISON ONLY.
+#
+# Found by hand in IDA Pro 9.5 on one exact executable (identified by SHA-256 below). They are not
+# ground truth: they are one analyst's reading of the binary, and they can be wrong.
+#
+#   * `rustone-symbols` never reads this file while resolving; only the `compare` step does.
+#   * A comparison against any other executable is refused.
+#   * Nothing in the engine returns a value from this file in place of a result.
+schema = 1
+note = "Addresses are RVAs. The image base of this executable is 0, so RVA == VA == the address IDA shows."
+
+[build]
+sha256 = "dba89ef48dfd54b26ecaaff2554bfb0f06008a37a1645285c42d2fd62f409887"
+build_id = "5c51eac8c55341d7defb1b7cdd419a8be5f49a4c"
+version = "1.26.66.1"
+source = "manual reverse engineering, IDA Pro 9.5"
+
+[[reference]]
+symbol = "main"
+name = "main"
+rva = 0x4930B20
+
+[[reference]]
+symbol = "dedicated_server_start"
+name = "DedicatedServer::start"
+rva = 0x4973590
+
+[[reference]]
+symbol = "dedicated_server_loop"
+name = "dedicated server loop"
+rva = 0x497ADB0
+
+[[reference]]
+symbol = "server_instance_start"
+name = "ServerInstance::start"
+rva = 0xA136140
+
+[[reference]]
+symbol = "server_thread_entry"
+name = "server thread entry"
+rva = 0xA16E250
+
+[[reference]]
+symbol = "minecraft_update"
+name = "Minecraft::update"
+rva = 0xB37FE20
+
+[[reference]]
+symbol = "level_tick"
+name = "Level::tick"
+rva = 0xCE2E340
+
+[[reference]]
+symbol = "command_registry_ctor"
+name = "CommandRegistry::CommandRegistry"
+rva = 0xA0C8160

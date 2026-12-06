@@ -1,0 +1,42 @@
+[package]
+name = "rustone-cli"
+description = "The `rustone` command: analysis pipeline, analysis database and commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "rustone_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustone"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+rustone-disasm.workspace = true
+rustone-functions.workspace = true
+rustone-xrefs.workspace = true
+rustone-rtti.workspace = true
+rustone-scanner.workspace = true
+rustone-evidence.workspace = true
+rustone-symbols.workspace = true
+rustone-bedrock.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+postcard.workspace = true
+
+[dev-dependencies]
+rustone-core = { workspace = true, features = ["testing"] }
+tempfile.workspace = true
+rayon.workspace = true

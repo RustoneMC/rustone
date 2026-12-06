@@ -1,0 +1,22 @@
+[package]
+name = "rustone-bedrock"
+description = "Bedrock Data integration through its versioned data contract (no repository dependency)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+boon.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

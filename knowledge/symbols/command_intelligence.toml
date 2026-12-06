@@ -1,0 +1,199 @@
+# Command intelligence for Minecraft Bedrock Dedicated Server (Linux).
+#
+# How to read this file
+#   * It contains NO addresses. Every entry says how to look for a function — by the strings it
+#     references, by who calls it, by RTTI — and the engine proves or fails to prove the result on
+#     the executable it is given.
+#   * Provenance: the strings below are visible in the shipped executable (`strings`). Which
+#     functions they belong to was established by static analysis of the 1.26.66.1 Linux build and
+#     is *re-derived* on every run; an entry that no longer holds on another build resolves to
+#     `unresolved`/`ambiguous`/`rejected`, never to the old address.
+#   * `abi.*` is what the author expects. It is carried through unverified; static analysis does not
+#     prove calling conventions, argument lists or return types.
+#   * Entries marked "hypothesis" in `notes` name a function from its observed behaviour and have
+#     not been confirmed by any independent source.
+#   * Endstone's documentation was consulted only as technical background for what these
+#     functions do; none of its signatures, layouts or catalog are copied here.
+schema = 1
+
+# ---------------------------------------------------------------- the main loop
+
+[[symbols]]
+id = "server_thread_entry"
+name = "server thread entry (hypothesis)"
+notes = "Hypothesis. The one function that references both of the server loop's profiler tags and that some pthread_create call receives as its start routine. Two kinds of observation: text in the function, and how the loader-visible import is called."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+strings = ["Server - Update", "MC_SERVER"]
+is_thread_entry = true
+
+[[symbols]]
+id = "minecraft_update"
+name = "Minecraft::update"
+notes = "References its own profiler tag and is called by the server thread entry."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+parameters = ["Minecraft*"]
+status = "unverified"
+[symbols.discovery]
+strings = ["Minecraft update"]
+callers = ["server_thread_entry"]
+
+[[symbols]]
+id = "level_tick"
+name = "Level::tick"
+notes = "References its own profiler tag and is called by Minecraft::update."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+parameters = ["Level*"]
+status = "unverified"
+[symbols.discovery]
+strings = ["Level - tick"]
+callers = ["minecraft_update"]
+
+# ---------------------------------------------------------------- start-up
+
+[[symbols]]
+id = "starting_server_site"
+name = "function that logs \"Starting Server\" (hypothesis)"
+notes = "The string's only reference. It is a helper called from the real start routine, not the start routine itself."
+[symbols.discovery]
+strings = ["Starting Server"]
+
+[[symbols]]
+id = "dedicated_server_start"
+name = "DedicatedServer::start"
+notes = """Hypothesis. A function called directly by `main` that itself calls the "Starting Server" site.
+Authoring disclosure: the callees rule was written after the direct string lookup turned out to name a helper (see starting_server_site), and that was seen while comparing with manual reference data. The `callers = [main]` rule was added later, from the structure of the start-up code, so that the symbol rests on the ELF entry stub as well as on text."""
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+callers = ["main"]
+callees = ["starting_server_site"]
+
+[[symbols]]
+id = "main"
+name = "main"
+notes = """The first argument of __libc_start_main is main (glibc, System V AMD64). It is read from the ELF entry stub: the instruction that sets RDI before the call. That convention is deterministic, so this one chain is accepted as sufficient: the verification threshold is lowered to one observation of one kind for this symbol only. An executable that does not follow the convention gets no result."""
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+parameters = ["int", "char**"]
+status = "unverified"
+[symbols.discovery]
+main_from_entry = true
+[symbols.validation]
+min_independent_evidence = 1
+min_evidence_families = 1
+
+[[symbols]]
+id = "dedicated_server_loop"
+name = "dedicated server loop"
+notes = "Hypothesis. The unique function that references the loop's profiler tag, its start-up message and the shutdown routine's name, and that DedicatedServer::start calls directly."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+strings = ["runDedicatedServerLoop", "Server started.", "_shutdownServer"]
+callers = ["dedicated_server_start"]
+
+[[symbols]]
+id = "server_instance_start"
+name = "ServerInstance::start"
+notes = "Hypothesis. The function, called by the dedicated server loop, that hands the server thread's entry point to pthread_create. The role is inferred from behaviour; no string or type metadata names it."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+creates_thread_running = "server_thread_entry"
+callers = ["dedicated_server_loop"]
+# The call from the loop corroborates when it holds (it does in 1.26.66.1) and is reported as a
+# failed strategy when it does not (in the 1.27.0.20 preview the resolved loop does not call it
+# directly; the reason was not investigated).
+optional = ["callers"]
+
+# ---------------------------------------------------------------- CommandRegistry
+
+[[symbols]]
+id = "command_registry_ctor"
+name = "CommandRegistry::CommandRegistry"
+notes = "Hypothesis. The only function referencing both registry-wide enum names; it builds the built-in command set."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+parameters = ["CommandRegistry*"]
+status = "unverified"
+[symbols.discovery]
+strings = ["ScoreboardObjectives", "EntityPropertySelector"]
+# The closures corroborate when the executable carries their type metadata (1.26.66.1 does, the
+# 1.27.0.20 preview does not) and are reported as a failed strategy when it does not.
+optional = ["closures"]
+# The constructor creates a std::function from each of its lambdas; the lambdas' type names embed
+# the constructor's mangled name (`ZN15CommandRegistryC1E24CommandRegistryArgumentsE3$_0`, …).
+# CommandRegistry itself has no typeinfo in this executable (see docs/command-intelligence.md),
+# so these closures are the only type metadata that names it.
+[symbols.discovery.closures]
+enclosing = "ZN15CommandRegistryC1E24CommandRegistryArgumentsE"
+min_closures = 3
+
+[[symbols]]
+id = "command_registry_register_command"
+name = "CommandRegistry::registerCommand"
+notes = "Hypothesis. Logs \"Register Command <{}>\"."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+strings = ["Register Command <{}>"]
+
+[[symbols]]
+id = "command_registry_register_alias"
+name = "CommandRegistry::registerAlias"
+notes = "Hypothesis. Logs \"Register Command <{}> Alias <{}>\"."
+[symbols.abi]
+calling_convention = "sysv-x86-64"
+status = "unverified"
+[symbols.discovery]
+strings = ["Register Command <{}> Alias <{}>"]
+
+[[symbols]]
+id = "invalid_origin_site"
+name = "function that reports commands.generic.invalidOrigin (hypothesis)"
+notes = "A string site only; no claim about which MinecraftCommands method this is."
+[symbols.discovery]
+strings = ["commands.generic.invalidOrigin"]
+
+[[symbols]]
+id = "invalid_chained_subcommand_site"
+name = "function that reports INVALID_CHAINED_SUBCOMMAND (hypothesis)"
+notes = "A string site only."
+[symbols.discovery]
+strings = ["INVALID_CHAINED_SUBCOMMAND"]
+
+# ---------------------------------------------------------------- requested, but no rule is known
+# These targets were asked for, and no evidence-based discovery rule exists for them yet. They are
+# listed so that every report says "unresolved: no rule" instead of silently omitting them.
+# Inventing a rule that happens to match something (for example "slot 0 of the vtable") would
+# produce a candidate with a real symbol name and no evidence behind it, so none is written.
+
+[[pending]]
+id = "command_registry_register_overload_internal"
+name = "CommandRegistry::registerOverloadInternal"
+notes = "No string or call relation known."
+
+[[pending]]
+id = "command_registry_add_enum_values"
+name = "CommandRegistry::addEnumValues"
+notes = "No string or call relation known."
+
+[[pending]]
+id = "minecraft_commands_execute_command"
+name = "MinecraftCommands::executeCommand"
+notes = "No evidence-based rule known. invalid_origin_site is related but is not proof."
+
+[[pending]]
+id = "minecraft_commands_compile_command"
+name = "MinecraftCommands::compileCommand"
+notes = "No evidence-based rule known."
+
