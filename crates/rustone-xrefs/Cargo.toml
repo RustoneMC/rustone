@@ -1,0 +1,22 @@
+[package]
+name = "rustone-xrefs"
+description = "Cross-reference index: code and data references, deterministic and compact"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+rustone-disasm.workspace = true
+rustone-functions.workspace = true
+rayon.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+rustone-core = { workspace = true, features = ["testing"] }
