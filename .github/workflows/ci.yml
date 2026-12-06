@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    # The fixtures are compiled on the runner (the tests build C and C++ programs, strip them and
+    # use the unstripped twin's symbol table as ground truth). A missing compiler fails the job
+    # instead of skipping the tests: RUSTONE_REQUIRE_FIXTURES=1, and RUSTONE_REQUIRE_CLANG=1 for
+    # the clang job.
+    name: test (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            packages: g++ binutils
+            require_clang: ""
+          - compiler: gcc+clang
+            packages: g++ clang binutils
+            require_clang: "1"
+    env:
+      RUSTONE_REQUIRE_FIXTURES: "1"
+      RUSTONE_REQUIRE_CLANG: ${{ matrix.require_clang }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ${{ matrix.packages }}
+          gcc --version | head -1
+          objcopy --version | head -1
+          if [ -n "${{ matrix.require_clang }}" ]; then clang --version | head -1; fi
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests (includes the determinism, function-recovery and database tests)
+        run: cargo test --workspace --locked
+      - name: Test count
+        run: cargo test --workspace --locked 2>&1 | awk '/test result/ {p+=$4; f+=$6} END {print "passed", p, "failed", f; exit f > 0}'
+
+  release:
+    name: release build + smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - name: Smoke test of the binary
+        run: |
+          target/release/rustone --version
+          target/release/rustone --help > /dev/null
+          # the binary analyses itself: an ELF64 executable that is not a Bedrock server
+          target/release/rustone --no-cache binary info target/release/rustone
+          target/release/rustone --no-cache --json binary sections target/release/rustone | python3 -c "import json,sys; json.load(sys.stdin)"
+
+  schemas:
+    # The Bedrock Data contract (events, build manifests) and the knowledge format are checked
+    # against the vendored JSON Schemas / the knowledge loader. The registry sample contains only
+    # metadata published by Bedrock Data: no Bedrock Dedicated Server binary is downloaded here.
+    name: schema validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked -p rustone-bedrock
+      - run: cargo test --locked -p rustone-symbols knowledge
+      - name: Sample events validate against schemas/event.schema.json
+        run: |
+          cargo run --release --locked -p rustone-cli -- --limit 0 events consume fixtures/registry-sample/events
+      - name: JSON files are well-formed
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          files = [*pathlib.Path("schemas").glob("*.json"), *pathlib.Path("fixtures").rglob("*.json")]
+          for f in files:
+              json.loads(f.read_text())
+          print(len(files), "JSON files parsed")
+          PY
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo.lock is up to date and builds offline from it
+        run: cargo metadata --locked --format-version 1 > /dev/null
+      - name: Known vulnerabilities (RustSec)
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+      - name: Duplicate dependency versions (informational)
+        run: cargo tree --workspace --duplicates --locked || true
+      - name: Only the workspace itself uses unsafe (the workspace denies it)
+        run: |
+          grep -n 'unsafe_code' Cargo.toml
+          if grep -rn --include=*.rs -E '^\s*unsafe\s*(\{|fn|impl)' crates; then echo "unsafe code found"; exit 1; fi
+
+  hygiene:
+    name: repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-repo.sh

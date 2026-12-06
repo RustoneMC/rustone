@@ -1,0 +1,58 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/RustoneMC/rustone"
+rust-version = "1.90"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+rustone-core = { path = "crates/rustone-core" }
+rustone-binary = { path = "crates/rustone-binary" }
+rustone-disasm = { path = "crates/rustone-disasm" }
+rustone-functions = { path = "crates/rustone-functions" }
+rustone-xrefs = { path = "crates/rustone-xrefs" }
+rustone-rtti = { path = "crates/rustone-rtti" }
+rustone-scanner = { path = "crates/rustone-scanner" }
+rustone-evidence = { path = "crates/rustone-evidence" }
+rustone-symbols = { path = "crates/rustone-symbols" }
+rustone-bedrock = { path = "crates/rustone-bedrock" }
+rustone-ir = { path = "crates/rustone-ir" }
+rustone-cfg = { path = "crates/rustone-cfg" }
+rustone-semantic = { path = "crates/rustone-semantic" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+sha2 = "0.10"
+hex = "0.4"
+object = { version = "0.36", default-features = false, features = ["read_core", "elf", "std"] }
+memmap2 = "0.9"
+iced-x86 = { version = "1", default-features = false, features = ["std", "decoder", "instr_info", "intel"] }
+gimli = { version = "0.31", default-features = false, features = ["read", "std"] }
+cpp_demangle = "0.4"
+rayon = "1"
+memchr = "2"
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+boon = "0.6"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = false
+
+[profile.bench-prof]
+inherits = "release"
+debug = true

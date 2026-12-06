@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RustoneMC/bedrock-data/schemas/event.schema.json",
+  "title": "Rustone Bedrock Data: event",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^evt_[0-9a-f]{32}$"
+    },
+    "event": {
+      "enum": [
+        "release_discovered",
+        "preview_discovered",
+        "build_discovered",
+        "build_republished",
+        "archive_changed",
+        "availability_changed",
+        "analysis_required",
+        "compatibility_changed"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+        },
+        "channel": {
+          "enum": [
+            "release",
+            "preview"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "linux",
+            "windows"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "x86",
+            "aarch64",
+            "arm",
+            "other"
+          ]
+        },
+        "executable_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "channel",
+        "platform",
+        "architecture",
+        "executable_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "previous_build": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "channel": {
+              "enum": [
+                "release",
+                "preview"
+              ]
+            },
+            "platform": {
+              "enum": [
+                "linux",
+                "windows"
+              ]
+            },
+            "architecture": {
+              "enum": [
+                "x86_64",
+                "x86",
+                "aarch64",
+                "arm",
+                "other"
+              ]
+            },
+            "executable_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "version",
+            "channel",
+            "platform",
+            "architecture",
+            "executable_sha256"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "old": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "detail",
+          "old",
+          "new"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "analysis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "requirement": {
+              "enum": [
+                "not_required",
+                "metadata_review",
+                "symbol_revalidation",
+                "structural_reanalysis",
+                "full_reanalysis",
+                "manual_review"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rule": {
+              "type": "string"
+            },
+            "engine_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "requirement",
+            "reasons",
+            "rule",
+            "engine_version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "event",
+    "observed_at",
+    "build",
+    "previous_build",
+    "source",
+    "evidence",
+    "changes",
+    "analysis"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "analysis_required"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "analysis": {
+            "type": "object"
+          },
+          "previous_build": {
+            "type": "object"
+          },
+          "build": {
+            "properties": {
+              "executable_sha256": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "enum": [
+              "build_discovered",
+              "build_republished",
+              "analysis_required",
+              "compatibility_changed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "build": {
+            "properties": {
+              "executable_sha256": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

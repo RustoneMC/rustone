@@ -1,0 +1,802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RustoneMC/bedrock-data/schemas/build.schema.json",
+  "title": "Rustone Bedrock Data: build",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "build"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "official_source",
+                  "computed",
+                  "manual"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "source_id",
+              "kind",
+              "url",
+              "observed_at",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "url",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hashes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "enum": [
+                  "sha256",
+                  "md5"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32,64}$"
+              },
+              "origin": {
+                "enum": [
+                  "computed_by_rustone",
+                  "published_by_source"
+                ]
+              }
+            },
+            "required": [
+              "algorithm",
+              "value",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "etag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_modified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "size",
+        "hashes",
+        "etag",
+        "last_modified"
+      ],
+      "additionalProperties": false
+    },
+    "executable": {
+      "type": "object",
+      "properties": {
+        "file_name": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "file_name",
+        "size",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "availability": {
+      "enum": [
+        "available",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "discovered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_by": {
+      "type": "string"
+    },
+    "inspection": {
+      "$ref": "#/$defs/inspection"
+    },
+    "signature": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "unsigned"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "signed"
+            },
+            "algorithm": {
+              "const": "ed25519"
+            },
+            "key_id": {
+              "type": "string",
+              "pattern": "^ed25519:[0-9a-f]{16}$"
+            },
+            "payload": {
+              "const": "rustone-canonical-json-v1"
+            },
+            "signature": {
+              "type": "string",
+              "minLength": 86
+            },
+            "signed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "status",
+            "algorithm",
+            "key_id",
+            "payload",
+            "signature",
+            "signed_at"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "identity",
+    "source",
+    "package",
+    "executable",
+    "availability",
+    "discovered_at",
+    "published_at",
+    "recorded_at",
+    "recorded_by",
+    "inspection",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+        },
+        "channel": {
+          "enum": [
+            "release",
+            "preview"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "linux",
+            "windows"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "x86",
+            "aarch64",
+            "arm",
+            "other"
+          ]
+        },
+        "archive_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "executable_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "build_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "channel",
+        "platform",
+        "architecture",
+        "archive_sha256",
+        "executable_sha256",
+        "build_id"
+      ],
+      "additionalProperties": false
+    },
+    "inspection": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "inspector": {
+          "type": "string"
+        },
+        "file_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "format": {
+          "enum": [
+            "elf32",
+            "elf64",
+            "pe32",
+            "pe32_plus"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "x86",
+            "aarch64",
+            "arm",
+            "other"
+          ]
+        },
+        "endianness": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        },
+        "entry_point": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "address": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "file_offset": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "flags": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "section_type": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "address",
+              "size",
+              "file_offset",
+              "flags",
+              "section_type",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "flags": {
+                "type": "string"
+              },
+              "virtual_address": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "file_offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "file_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "memory_size": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "flags",
+              "virtual_address",
+              "file_offset",
+              "file_size",
+              "memory_size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "library": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "library",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relocations": {
+          "type": "object",
+          "properties": {
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "entries": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "name",
+                  "entries"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "total_entries": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "sections",
+            "total_entries"
+          ],
+          "additionalProperties": false
+        },
+        "code_hash": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "section": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "section",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compiler_strings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elf": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "file_type": {
+                  "type": "string"
+                },
+                "os_abi": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "machine": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "interpreter": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "soname": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rpath": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "runpath": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "df_1_pie": {
+                  "type": "boolean"
+                },
+                "bind_now": {
+                  "type": "boolean"
+                },
+                "has_relro_segment": {
+                  "type": "boolean"
+                },
+                "gnu_stack_executable": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_symtab": {
+                  "type": "boolean"
+                },
+                "has_debug_sections": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "file_type",
+                "os_abi",
+                "machine",
+                "interpreter",
+                "soname",
+                "rpath",
+                "runpath",
+                "df_1_pie",
+                "bind_now",
+                "has_relro_segment",
+                "gnu_stack_executable",
+                "has_symtab",
+                "has_debug_sections"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pe": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "machine": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "image_base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "entry_rva": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "subsystem": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "characteristics": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "dll_characteristics": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "time_date_stamp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "size_of_image": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "linker_version": {
+                  "type": "string"
+                },
+                "aslr": {
+                  "type": "boolean"
+                },
+                "high_entropy_va": {
+                  "type": "boolean"
+                },
+                "nx_compat": {
+                  "type": "boolean"
+                },
+                "control_flow_guard": {
+                  "type": "boolean"
+                },
+                "pdb": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "guid": {
+                          "type": "string"
+                        },
+                        "age": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "guid",
+                        "age"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "machine",
+                "image_base",
+                "entry_rva",
+                "subsystem",
+                "characteristics",
+                "dll_characteristics",
+                "time_date_stamp",
+                "size_of_image",
+                "linker_version",
+                "aslr",
+                "high_entropy_va",
+                "nx_compat",
+                "control_flow_guard",
+                "pdb"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "value",
+              "basis",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "inspector",
+        "file_size",
+        "file_sha256",
+        "format",
+        "architecture",
+        "endianness",
+        "entry_point",
+        "build_id",
+        "sections",
+        "segments",
+        "imports",
+        "exports",
+        "dependencies",
+        "relocations",
+        "code_hash",
+        "compiler_strings",
+        "elf",
+        "pe",
+        "inferences"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
