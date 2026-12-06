@@ -1,0 +1,142 @@
+{
+  "chosen (accept, margin, precision, recall, false acceptance)": [
+    0.4,
+    0.12,
+    0.995475113122172,
+    0.8535402521823472,
+    0.003686635944700461
+  ],
+  "groups": 2170,
+  "groups_with_truth": 2062,
+  "per_component": [
+    {
+      "component": "raw_bytes",
+      "mean_hard_negative": 0.009408341416100873,
+      "mean_true": 0.47963142580019397,
+      "separation": 0.4702230843840931
+    },
+    {
+      "component": "byte_wildcards",
+      "mean_hard_negative": 0.07438361192759367,
+      "mean_true": 0.6573956224665919,
+      "separation": 0.5830120105389982
+    },
+    {
+      "component": "normalized_ngrams",
+      "mean_hard_negative": 0.4712392419916569,
+      "mean_true": 0.7780504358463088,
+      "separation": 0.30681119385465194
+    },
+    {
+      "component": "normalized_bag",
+      "mean_hard_negative": 0.6969986577291428,
+      "mean_true": 0.8907846527271486,
+      "separation": 0.19378599499800575
+    },
+    {
+      "component": "edit_distance",
+      "mean_hard_negative": 0.6890132884461506,
+      "mean_true": 0.8747061662997363,
+      "separation": 0.18569287785358568
+    },
+    {
+      "component": "cfg_shape",
+      "mean_hard_negative": 0.8398105957453971,
+      "mean_true": 0.9010549080941208,
+      "separation": 0.06124431234872374
+    },
+    {
+      "component": "branches",
+      "mean_hard_negative": 0.7616996160678464,
+      "mean_true": 0.7864145658263302,
+      "separation": 0.024714949758483762
+    },
+    {
+      "component": "loops",
+      "mean_hard_negative": 0.8834340382678751,
+      "mean_true": 0.9546703296703297,
+      "separation": 0.07123629140245458
+    },
+    {
+      "component": "dataflow",
+      "mean_hard_negative": 0.6693706970500465,
+      "mean_true": 0.8808078628616552,
+      "separation": 0.21143716581160876
+    },
+    {
+      "component": "strings",
+      "mean_hard_negative": 0.0,
+      "mean_true": 1.0,
+      "separation": 1.0
+    },
+    {
+      "component": "imports",
+      "mean_hard_negative": 0.9839480565381601,
+      "mean_true": 0.9759805405530746,
+      "separation": 0.0
+    },
+    {
+      "component": "fields",
+      "mean_hard_negative": 0.2745704512014614,
+      "mean_true": 0.9155059523809524,
+      "separation": 0.640935501179491
+    },
+    {
+      "component": "constants",
+      "mean_hard_negative": 0.06739551545930582,
+      "mean_true": 0.8763533554309707,
+      "separation": 0.8089578399716649
+    },
+    {
+      "component": "calls",
+      "mean_hard_negative": 0.9924991917232454,
+      "mean_true": 0.9957969608794052,
+      "separation": 0.0032977691561597577
+    },
+    {
+      "component": "vtable",
+      "mean_hard_negative": 0.0,
+      "mean_true": 1.0,
+      "separation": 1.0
+    },
+    {
+      "component": "context",
+      "mean_hard_negative": 0.0,
+      "mean_true": 0.0,
+      "separation": 0.0
+    }
+  ],
+  "strong": [
+    0.85,
+    0.12,
+    1.0,
+    0.585838991270611,
+    0.0
+  ],
+  "thresholds": {
+    "accept": 0.4,
+    "margin": 0.12,
+    "min_coverage": 0.35,
+    "min_instructions": 6,
+    "reject": 0.2,
+    "strong": 0.85
+  },
+  "weights": [
+    0.0,
+    0.583,
+    0.307,
+    0.194,
+    0.186,
+    0.061,
+    0.025,
+    0.071,
+    0.211,
+    1.0,
+    0.0,
+    0.641,
+    0.809,
+    0.003,
+    1.0,
+    1.0
+  ]
+}

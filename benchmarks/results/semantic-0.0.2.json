@@ -1,0 +1,156 @@
+{
+  "classes": [
+    {
+      "class": "small",
+      "insns": {
+        "max": 73.0,
+        "median": 11.0,
+        "min": 1.0
+      },
+      "lift_only_us": {
+        "max": 43.669,
+        "median": 5.612,
+        "min": 0.358
+      },
+      "n": 400,
+      "stage_mean_us": {
+        "analysis": 2.4425,
+        "cfg": 26.35,
+        "dataflow": 6.7825,
+        "fingerprint": 3.925,
+        "normalize": 4.9275
+      },
+      "total_us": {
+        "max": 162.405,
+        "median": 26.526999999999997,
+        "min": 4.584
+      }
+    },
+    {
+      "class": "medium",
+      "insns": {
+        "max": 859.0,
+        "median": 140.0,
+        "min": 44.0
+      },
+      "lift_only_us": {
+        "max": 659.61,
+        "median": 112.217,
+        "min": 32.611000000000004
+      },
+      "n": 400,
+      "stage_mean_us": {
+        "analysis": 19.265,
+        "cfg": 258.9575,
+        "dataflow": 56.505,
+        "fingerprint": 28.9725,
+        "normalize": 45.7725
+      },
+      "total_us": {
+        "max": 2302.883,
+        "median": 368.747,
+        "min": 118.839
+      }
+    },
+    {
+      "class": "large",
+      "insns": {
+        "max": 8530.0,
+        "median": 1183.0,
+        "min": 874.0
+      },
+      "lift_only_us": {
+        "max": 6695.01,
+        "median": 1009.6289999999999,
+        "min": 725.2610000000001
+      },
+      "n": 60,
+      "stage_mean_us": {
+        "analysis": 178.05,
+        "cfg": 2755.35,
+        "dataflow": 535.9166666666666,
+        "fingerprint": 261.1,
+        "normalize": 458.81666666666666
+      },
+      "total_us": {
+        "max": 29532.431,
+        "median": 3545.441,
+        "min": 2286.764
+      }
+    },
+    {
+      "class": "extreme",
+      "insns": {
+        "max": 39743.0,
+        "median": 17439.0,
+        "min": 12831.0
+      },
+      "lift_only_us": {
+        "max": 27565.244,
+        "median": 11527.649,
+        "min": 8418.722
+      },
+      "n": 8,
+      "stage_mean_us": {
+        "analysis": 5123.25,
+        "cfg": 53565.5,
+        "dataflow": 6218.875,
+        "fingerprint": 3977.25,
+        "normalize": 8276.25
+      },
+      "total_us": {
+        "max": 123949.60500000001,
+        "median": 51939.982,
+        "min": 33644.333
+      }
+    }
+  ],
+  "peak_rss_kib": 1095208,
+  "scaling": [
+    {
+      "ms": {
+        "max": 1042.303254,
+        "median": 1035.1040440000002,
+        "min": 963.163908
+      },
+      "threads": 1
+    },
+    {
+      "ms": {
+        "max": 665.5115099999999,
+        "median": 649.5308829999999,
+        "min": 596.380299
+      },
+      "threads": 2
+    },
+    {
+      "ms": {
+        "max": 574.938543,
+        "median": 430.29463699999997,
+        "min": 400.606014
+      },
+      "threads": 4
+    },
+    {
+      "ms": {
+        "max": 502.707853,
+        "median": 406.55406300000004,
+        "min": 366.957367
+      },
+      "threads": 8
+    },
+    {
+      "ms": {
+        "max": 412.983875,
+        "median": 372.098672,
+        "min": 319.379145
+      },
+      "threads": 12
+    }
+  ],
+  "environment": {
+    "loadavg_at_start": "7.35 4.76 4.20",
+    "note": "machine shared with other processes; page cache warm; 5 repetitions; sample = every k-th function per size class",
+    "binary": "bedrock_server 1.26.66.1 (sha256 dba89ef4\u2026)"
+  }
+}

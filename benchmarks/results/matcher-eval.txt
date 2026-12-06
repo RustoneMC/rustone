@@ -1,0 +1,163 @@
+role eval; configuration {"config_version":1,"enabled":["raw_bytes","byte_wildcards","normalized_ngrams","normalized_bag","cfg_shape","branches","loops","dataflow","strings","imports","fields","constants","calls","vtable","context"],"partial_factor":
+
+== default configuration, by scenario (source -O2 -fno-pie vs target)
+O0                     q  217 truth  217 | retr  86.6% | top1  67.7% top5  72.8% top10  75.6% mrr 0.705 | accepted   76 prec  98.7% rec  34.6% FAR  0.5% | ambig  0.0% unres 65.0% | exact   0  analysed-recall 77.9%
+O1                     q  217 truth  217 | retr  99.5% | top1  95.4% top5  99.1% top10  99.1% mrr 0.972 | accepted  181 prec 100.0% rec  83.4% FAR  0.0% | ambig  6.5% unres 10.1% | exact  52  analysed-recall 99.1%
+O3                     q  217 truth  217 | retr 100.0% | top1  90.8% top5  98.2% top10 100.0% mrr 0.938 | accepted  190 prec  98.4% rec  86.2% FAR  1.4% | ambig  9.2% unres  3.2% | exact 130  analysed-recall 100.0%
+Os                     q  217 truth  217 | retr  99.1% | top1  93.1% top5  98.6% top10  99.1% mrr 0.955 | accepted  166 prec 100.0% rec  76.5% FAR  0.0% | ambig  6.5% unres 17.1% | exact  88  analysed-recall 99.1%
+evol-O2                q  217 truth  207 | retr  99.5% | top1  91.8% top5  97.1% top10  99.0% mrr 0.945 | accepted  179 prec  99.4% rec  86.0% FAR  0.5% | ambig  9.2% unres  8.3% | exact 134  analysed-recall 99.0%
+evol-O3                q  217 truth  207 | retr  99.5% | top1  86.5% top5  94.7% top10  98.1% mrr 0.900 | accepted  172 prec  97.7% rec  81.2% FAR  1.8% | ambig 10.1% unres 10.6% | exact 114  analysed-recall 98.1%
+layout                 q  217 truth  217 | retr 100.0% | top1  96.3% top5 100.0% top10 100.0% mrr 0.982 | accepted  198 prec 100.0% rec  91.2% FAR  0.0% | ambig  7.4% unres  1.4% | exact 106  analysed-recall 100.0%
+pie                    q  217 truth  217 | retr  98.6% | top1  94.9% top5  98.6% top10  98.6% mrr 0.968 | accepted  196 prec 100.0% rec  90.3% FAR  0.0% | ambig  8.3% unres  1.4% | exact 125  analysed-recall 98.6%
+regalloc               q  217 truth  217 | retr  98.6% | top1  94.9% top5  98.6% top10  98.6% mrr 0.968 | accepted  180 prec 100.0% rec  82.9% FAR  0.0% | ambig  0.0% unres 17.1% | exact  73  analysed-recall 98.6%
+sched                  q  217 truth  217 | retr 100.0% | top1  96.3% top5 100.0% top10 100.0% mrr 0.982 | accepted  186 prec 100.0% rec  85.7% FAR  0.0% | ambig  5.5% unres  8.8% | exact 109  analysed-recall 100.0%
+ALL                    q 2170 truth 2150 | retr  98.1% | top1  90.8% top5  95.8% top10  96.8% mrr 0.931 | accepted 1724 prec  99.5% rec  79.8% FAR  0.4% | ambig  6.3% unres 14.3% | exact 931  analysed-recall 97.0%
+
+== by source language
+C                      q 1940 truth 1920 | retr  97.9% | top1  90.3% top5  95.7% top10  96.4% mrr 0.928 | accepted 1505 prec  99.5% rec  78.0% FAR  0.4% | ambig  6.8% unres 15.6% | exact 846
+C++                    q  230 truth  230 | retr 100.0% | top1  94.8% top5  96.5% top10 100.0% mrr 0.960 | accepted  219 prec  99.5% rec  94.8% FAR  0.4% | ambig  1.7% unres  3.0% | exact  85
+
+== by function kind
+arith/modified         q   40 truth   40 | retr 100.0% | top1  95.0% top5  95.0% top10  95.0% mrr 0.950 | accepted   34 prec 100.0% rec  85.0% FAR  0.0% | ambig  0.0% unres 15.0% | exact  22
+arith/removed          q   10 truth    8 | retr 100.0% | top1  87.5% top5  87.5% top10  87.5% mrr 0.875 | accepted    7 prec 100.0% rec  87.5% FAR  0.0% | ambig  0.0% unres 30.0% | exact   7
+arith/same             q  180 truth  180 | retr  98.9% | top1  96.1% top5  96.1% top10  96.1% mrr 0.961 | accepted  165 prec 100.0% rec  91.7% FAR  0.0% | ambig  0.0% unres  8.3% | exact 139
+branchy/modified       q   20 truth   20 | retr 100.0% | top1  95.0% top5  95.0% top10  95.0% mrr 0.950 | accepted   13 prec 100.0% rec  65.0% FAR  0.0% | ambig  0.0% unres 35.0% | exact  11
+branchy/removed        q   30 truth   24 | retr 100.0% | top1  95.8% top5  95.8% top10  95.8% mrr 0.958 | accepted   18 prec 100.0% rec  75.0% FAR  0.0% | ambig  0.0% unres 40.0% | exact  11
+branchy/same           q  170 truth  170 | retr 100.0% | top1  97.1% top5  97.1% top10  97.1% mrr 0.971 | accepted  142 prec 100.0% rec  83.5% FAR  0.0% | ambig  0.0% unres 16.5% | exact 106
+call/modified          q   30 truth   30 | retr  90.0% | top1  70.0% top5  70.0% top10  90.0% mrr 0.729 | accepted   21 prec 100.0% rec  70.0% FAR  0.0% | ambig  0.0% unres 30.0% | exact   1
+call/removed           q   20 truth   16 | retr  87.5% | top1  87.5% top5  87.5% top10  87.5% mrr 0.875 | accepted   11 prec  81.8% rec  56.2% FAR 10.0% | ambig  0.0% unres 45.0% | exact   2
+call/same              q  120 truth  120 | retr  90.0% | top1  90.0% top5  90.0% top10  90.0% mrr 0.900 | accepted   97 prec 100.0% rec  80.8% FAR  0.0% | ambig  0.0% unres 19.2% | exact  30
+dup/same               q  120 truth  120 | retr 100.0% | top1  50.0% top5 100.0% top10 100.0% mrr 0.750 | accepted    0 prec 100.0% rec   0.0% FAR  0.0% | ambig 80.0% unres 20.0% | exact   0
+field/modified         q   10 truth   10 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted   10 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres  0.0% | exact   4
+field/removed          q   30 truth   24 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted   24 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres 20.0% | exact  13
+field/same             q  210 truth  210 | retr  96.7% | top1  96.7% top5  96.7% top10  96.7% mrr 0.967 | accepted  198 prec 100.0% rec  94.3% FAR  0.0% | ambig  0.0% unres  5.7% | exact 147
+imp/modified           q   20 truth   20 | retr  90.0% | top1  80.0% top5  80.0% top10  80.0% mrr 0.800 | accepted   15 prec 100.0% rec  75.0% FAR  0.0% | ambig 20.0% unres  5.0% | exact   2
+imp/same               q  110 truth  110 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted  106 prec 100.0% rec  96.4% FAR  0.0% | ambig  0.0% unres  3.6% | exact  11
+loop/modified          q   20 truth   20 | retr  75.0% | top1  50.0% top5  60.0% top10  65.0% mrr 0.546 | accepted    9 prec  77.8% rec  35.0% FAR 10.0% | ambig 10.0% unres 45.0% | exact   3
+loop/same              q  130 truth  130 | retr  95.4% | top1  82.3% top5  93.1% top10  94.6% mrr 0.852 | accepted   92 prec  95.7% rec  67.7% FAR  3.1% | ambig  4.6% unres 24.6% | exact  30
+small/modified         q   30 truth   30 | retr 100.0% | top1  73.3% top5  86.7% top10  93.3% mrr 0.780 | accepted   21 prec 100.0% rec  70.0% FAR  0.0% | ambig  0.0% unres 30.0% | exact  21
+small/same             q  200 truth  200 | retr 100.0% | top1  98.0% top5  98.0% top10  99.0% mrr 0.981 | accepted  180 prec 100.0% rec  90.0% FAR  0.0% | ambig  0.0% unres 10.0% | exact 180
+str/modified           q   20 truth   20 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted   20 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres  0.0% | exact   0
+str/removed            q   10 truth    8 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted    8 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres 20.0% | exact   0
+str/same               q  130 truth  130 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted  130 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres  0.0% | exact   0
+sw/modified            q   20 truth   20 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted   16 prec 100.0% rec  80.0% FAR  0.0% | ambig  0.0% unres 20.0% | exact   4
+sw/same                q  140 truth  140 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted  120 prec 100.0% rec  85.7% FAR  0.0% | ambig  0.0% unres 14.3% | exact  54
+template/same          q   80 truth   80 | retr 100.0% | top1  85.0% top5  90.0% top10 100.0% mrr 0.884 | accepted   69 prec  98.6% rec  85.0% FAR  1.2% | ambig  5.0% unres  8.8% | exact  40
+twin/same              q  120 truth  120 | retr  99.2% | top1  75.0% top5  94.2% top10  95.0% mrr 0.839 | accepted   48 prec 100.0% rec  40.0% FAR  0.0% | ambig 20.0% unres 40.0% | exact  48
+virtual/same           q  150 truth  150 | retr 100.0% | top1 100.0% top5 100.0% top10 100.0% mrr 1.000 | accepted  150 prec 100.0% rec 100.0% FAR  0.0% | ambig  0.0% unres  0.0% | exact  45
+
+== by function size (bytes in the source build)
+small(<160B)           q  650 truth  646 | retr  98.6% | top1  95.7% top5  97.5% top10  98.0% mrr 0.962 | accepted  575 prec  99.1% rec  88.2% FAR  0.8% | ambig  1.5% unres 10.0% | exact 140
+tiny(<48B)             q 1520 truth 1504 | retr  97.9% | top1  88.7% top5  95.0% top10  96.3% mrr 0.918 | accepted 1149 prec  99.7% rec  76.1% FAR  0.3% | ambig  8.3% unres 16.1% | exact 791
+
+== by completeness of the query analysis
+CompleteWithinModel    q 2170 truth 2150 | retr  98.1% | top1  90.8% top5  95.8% top10  96.8% mrr 0.931 | accepted 1724 prec  99.5% rec  79.8% FAR  0.4% | ambig  6.3% unres 14.3% | exact 931
+
+== decisions
+Ambiguous                136  (correct best candidate: 0)
+Candidate                734  (correct best candidate: 725)
+ExactBytes               931  (correct best candidate: 931)
+InsufficientEvidence     176  (correct best candidate: 0)
+NoMatch                  134  (correct best candidate: 0)
+StrongCandidate           59  (correct best candidate: 59)
+
+== precision / recall as the score threshold sweeps (margin 0.12 and 0)
+-- calibrated margin
+  threshold 0.30  precision  99.67%  recall  84.70%  false-acc  0.28%
+  threshold 0.33  precision  99.67%  recall  84.19%  false-acc  0.28%
+  threshold 0.36  precision  99.67%  recall  83.95%  false-acc  0.28%
+  threshold 0.39  precision  99.67%  recall  83.44%  false-acc  0.28%
+  threshold 0.42  precision  99.83%  recall  83.26%  false-acc  0.14%
+  threshold 0.45  precision  99.94%  recall  82.74%  false-acc  0.05%
+  threshold 0.48  precision  99.94%  recall  81.30%  false-acc  0.05%
+  threshold 0.51  precision 100.00%  recall  79.30%  false-acc  0.00%
+  threshold 0.54  precision 100.00%  recall  79.21%  false-acc  0.00%
+  threshold 0.57  precision 100.00%  recall  78.28%  false-acc  0.00%
+  threshold 0.60  precision 100.00%  recall  76.60%  false-acc  0.00%
+  threshold 0.63  precision 100.00%  recall  74.47%  false-acc  0.00%
+  threshold 0.66  precision 100.00%  recall  72.23%  false-acc  0.00%
+  threshold 0.69  precision 100.00%  recall  70.65%  false-acc  0.00%
+  threshold 0.72  precision 100.00%  recall  65.58%  false-acc  0.00%
+  threshold 0.75  precision 100.00%  recall  63.02%  false-acc  0.00%
+  threshold 0.78  precision 100.00%  recall  60.84%  false-acc  0.00%
+  threshold 0.81  precision 100.00%  recall  58.70%  false-acc  0.00%
+  threshold 0.84  precision 100.00%  recall  56.14%  false-acc  0.00%
+  threshold 0.87  precision 100.00%  recall  53.30%  false-acc  0.00%
+  threshold 0.90  precision 100.00%  recall  52.60%  false-acc  0.00%
+  threshold 0.93  precision 100.00%  recall  51.67%  false-acc  0.00%
+  threshold 0.96  precision 100.00%  recall  50.79%  false-acc  0.00%
+  threshold 0.99  precision 100.00%  recall  50.79%  false-acc  0.00%
+-- no margin
+  threshold 0.30  precision  93.93%  recall  88.51%  false-acc  5.67%
+  threshold 0.33  precision  93.94%  recall  88.00%  false-acc  5.62%
+  threshold 0.36  precision  94.11%  recall  87.77%  false-acc  5.44%
+  threshold 0.39  precision  94.22%  recall  87.21%  false-acc  5.30%
+  threshold 0.42  precision  94.83%  recall  87.02%  false-acc  4.70%
+  threshold 0.45  precision  94.95%  recall  86.51%  false-acc  4.56%
+  threshold 0.48  precision  94.91%  recall  84.98%  false-acc  4.52%
+  threshold 0.51  precision  95.45%  recall  82.88%  false-acc  3.92%
+  threshold 0.54  precision  95.44%  recall  82.79%  false-acc  3.92%
+  threshold 0.57  precision  95.69%  recall  81.58%  false-acc  3.64%
+  threshold 0.60  precision  96.18%  recall  79.63%  false-acc  3.13%
+  threshold 0.63  precision  96.30%  recall  77.49%  false-acc  2.95%
+  threshold 0.66  precision  96.19%  recall  75.21%  false-acc  2.95%
+  threshold 0.69  precision  96.17%  recall  73.58%  false-acc  2.90%
+  threshold 0.72  precision  95.90%  recall  68.51%  false-acc  2.90%
+  threshold 0.75  precision  95.75%  recall  65.95%  false-acc  2.90%
+  threshold 0.78  precision  95.61%  recall  63.77%  false-acc  2.90%
+  threshold 0.81  precision  95.59%  recall  61.53%  false-acc  2.81%
+  threshold 0.84  precision  95.48%  recall  58.93%  false-acc  2.76%
+  threshold 0.87  precision  95.26%  recall  56.09%  false-acc  2.76%
+  threshold 0.90  precision  95.20%  recall  55.40%  false-acc  2.76%
+  threshold 0.93  precision  95.13%  recall  54.47%  false-acc  2.76%
+  threshold 0.96  precision  95.05%  recall  53.58%  false-acc  2.76%
+  threshold 0.99  precision  95.05%  recall  53.58%  false-acc  2.76%
+
+== ablation: ranking quality of the best candidate (threshold-free), calibrated weights unless 'alone'
+hybrid (default, context on)       top1  91.1%  top5  96.0%  top10  96.8%  mrr 0.934
+hybrid, context off                top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+byte patterns (wildcards)          top1  75.1%  top5  82.1%  top10  86.7%  mrr 0.783
+normalized instructions            top1  66.6%  top5  85.6%  top10  92.2%  mrr 0.747
+CFG alone                          top1  53.6%  top5  69.5%  top10  81.8%  mrr 0.608
+dataflow alone                     top1  66.7%  top5  85.7%  top10  92.4%  mrr 0.749
+strings+imports                    top1  60.2%  top5  70.7%  top10  79.0%  mrr 0.649
+hybrid, no context                 top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - byte wildcards                 top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - normalized (3)                 top1  90.8%  top5  95.9%  top10  96.8%  mrr 0.931
+  + edit distance                  top1  90.7%  top5  95.7%  top10  96.8%  mrr 0.931
+  - CFG (3)                        top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - dataflow                       top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - fields+constants               top1  84.2%  top5  93.5%  top10  95.7%  mrr 0.882
+  - strings                        top1  90.6%  top5  95.6%  top10  96.6%  mrr 0.930
+  - imports                        top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - calls                          top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+  - vtable                         top1  90.8%  top5  95.8%  top10  96.8%  mrr 0.931
+
+== ablation by scenario: top-1 / MRR (threshold-free)
+                                              O0            O1            O3            Os       evol-O2       evol-O3        layout           pie      regalloc         sched
+byte patterns (wildcards)               6.5/0.13     64.5/0.69     90.8/0.93     82.0/0.85     89.9/0.93     86.0/0.89     96.3/0.98     91.7/0.94     64.5/0.68     79.7/0.83
+normalized instructions                20.3/0.31     66.8/0.76     75.6/0.82     66.8/0.76     78.3/0.84     72.5/0.79     75.1/0.83     76.0/0.83     62.7/0.72     72.4/0.81
+CFG alone                              11.5/0.20     39.6/0.49     71.0/0.77     47.0/0.55     71.5/0.77     67.1/0.73     63.6/0.71     69.1/0.75     40.1/0.48     57.1/0.64
+dataflow alone                         31.3/0.42     63.1/0.73     74.2/0.81     65.9/0.75     77.8/0.84     71.0/0.78     73.3/0.82     72.8/0.81     63.6/0.72     75.1/0.83
+strings+imports                        20.3/0.26     44.7/0.51     71.4/0.76     59.0/0.64     77.3/0.81     67.6/0.73     68.2/0.74     77.0/0.81     49.3/0.53     68.2/0.72
+hybrid, no context                     67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - byte wildcards                     67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - normalized (3)                     67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  + edit distance                      67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.3/0.94     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - CFG (3)                            67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - dataflow                           67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - fields+constants                   41.9/0.50     86.6/0.91     90.8/0.94     86.2/0.91     89.4/0.93     85.5/0.89     96.3/0.98     94.0/0.96     78.8/0.84     92.6/0.96
+  - strings                            67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     90.8/0.94     85.5/0.89     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - imports                            67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - calls                              67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+  - vtable                             67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     91.8/0.95     86.5/0.90     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+hybrid + context (default)             67.7/0.70     95.4/0.97     90.8/0.94     93.1/0.95     93.2/0.96     87.9/0.91     96.3/0.98     94.9/0.97     94.9/0.97     96.3/0.98
+exact bytes (raw baseline)         answers 931 (correct 931) of 2150 functions with a counterpart: recall 43.3%
+
+== exact-bytes channel switched off (nothing is retrieved or ranked by raw hash)
+no raw channel         q 2170 truth 2150 | retr  98.1% | top1  90.8% top5  95.8% top10  96.8% mrr 0.931 | accepted 1330 prec  99.3% rec  61.4% FAR  0.4% | ambig  0.7% unres 38.0% | exact   0
+with raw channel       q 2170 truth 2150 | retr  98.1% | top1  90.8% top5  95.8% top10  96.8% mrr 0.931 | accepted 1724 prec  99.5% rec  79.8% FAR  0.4% | ambig  6.3% unres 14.3% | exact 931
+
+== context: seeds are the matcher's own ExactBytes/Strong answers of the first pass
+context off            q 2170 truth 2150 | retr  98.1% | top1  90.8% top5  95.8% top10  96.8% mrr 0.931 | accepted 1724 prec  99.5% rec  79.8% FAR  0.4% | ambig  6.3% unres 14.3% | exact 931
+context on             q 2170 truth 2150 | retr  98.1% | top1  91.1% top5  96.0% top10  96.8% mrr 0.934 | accepted 1722 prec  99.6% rec  79.8% FAR  0.3% | ambig  6.3% unres 14.4% | exact 931

@@ -1,0 +1,184 @@
+loadavg 3.45 1.74 1.14 2/1207 2653275
+loaded: release 2065 ms, preview 1646 ms; RSS 1013 MiB (baseline before: 2 MiB)
+index: release 0.65 s (578069 functions, 577713 with extent, index 83.5 MiB), preview 0.59 s (594941 / 594581, 71.0 MiB); RSS growth 161 MiB
+
+== the eight queries (experimental: no ground truth on the preview)
+
+### main (0x4930b20) -> NoMatch  [171 ms wall]
+query #28893 @ 0x4930b20: NoMatch  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 24 used, 12 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 18 total, 4 informative; margin 0.229
+  time: retrieval 897 µs, analysis 126605 µs, ranking 40016 µs, total 171576 µs
+  #1  id 35730   0x410e5f0 len 4875  NoMatch  score 0.335 (intrinsic 0.335, coverage 0.81) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.13 normalized_ngrams=0.86 normalized_bag=0.92 edit_distance=0.79* cfg_shape=0.49 branches=1.00 loops=1.00 dataflow=0.74 strings=0.13 imports=1.00* fields:Missing constants=0.79 calls=0.62 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.86
+      + StringAnchor [Moderate] 1 rare string(s) shared, 1 exclusive in the target
+      + ImportAnchor [Weak] 2 rare import(s) shared
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      = best score 0.34 is below the acceptance threshold 0.40
+  #2  id 288263  0x9418510 len 6079  NoMatch  score 0.106 (intrinsic 0.106, coverage 0.81) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.24 normalized_bag=0.65 edit_distance=0.27* cfg_shape=0.09 branches=1.00 loops=0.57 dataflow=0.32 strings=0.00 imports=0.04* fields:Missing constants=0.20 calls=0.27 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Weak] 1 vs 7 loops
+      = outranked
+  #3  id 305469  0x98cce80 len 8353  Rejected  score 0.093 (intrinsic 0.093, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.27 normalized_bag=0.59 edit_distance=0.31* cfg_shape=0.10 branches=0.14 loops=0.50 dataflow=0.20 strings=0.00 imports=0.13* fields=0.00 constants=0.25 calls=0.50 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 2 rare strings, none of them in the candidate, which references 11 others
+      = fatal contradiction: the query owns 2 rare strings, none of them in the candidate, which references 11 others
+
+### DedicatedServer::start (0x4973590) -> Candidate  [421 ms wall]
+query #30233 @ 0x4973590: Candidate  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 116 used, 33 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 71 total, 41 informative; margin 0.440
+  time: retrieval 1609 µs, analysis 340570 µs, ranking 73969 µs, total 421728 µs
+  #1  id 37117   0x4156010 len 30121 Candidate  score 0.510 (intrinsic 0.510, coverage 0.91) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.12 normalized_ngrams=0.88 normalized_bag=0.93 edit_distance:Unsupported cfg_shape=0.61 branches=1.00 loops=0.62 dataflow=0.80 strings=0.94 imports=1.00* fields=0.38 constants=0.73 calls=0.62 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.88
+      + StringAnchor [Strong] 40 rare string(s) shared, 29 exclusive in the target
+      + ImportAnchor [Weak] 1 rare import(s) shared
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      - StructuralConflict [Weak] 49 vs 52 loops
+      = score 0.51, 3 independent observation(s), margin 0.44
+  #2  id 480423  0xcf01080 len 37010 Rejected  score 0.095 (intrinsic 0.095, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.29 normalized_bag=0.65 edit_distance:Unsupported cfg_shape=0.08 branches=0.50 loops=0.16 dataflow=0.32 strings=0.00 imports=0.10* fields=0.00 constants=0.24 calls=0.47 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 40 rare strings, none of them in the candidate, which references 14 others
+      - StructuralConflict [Weak] 49 vs 37 loops
+      = fatal contradiction: the query owns 40 rare strings, none of them in the candidate, which references 14 others
+  #3  id 258952  0x8c4b320 len 29100 Rejected  score 0.091 (intrinsic 0.091, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.30 normalized_bag=0.75 edit_distance:Unsupported cfg_shape=0.09 branches=0.12 loops=0.27 dataflow=0.37 strings=0.00 imports=0.09* fields=0.00 constants=0.17 calls=0.50 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 40 rare strings, none of them in the candidate, which references 20 others
+      - StructuralConflict [Weak] 49 vs 23 loops
+      = fatal contradiction: the query owns 40 rare strings, none of them in the candidate, which references 20 others
+
+### dedicated server loop (0x497adb0) -> NoMatch  [945 ms wall]
+query #30240 @ 0x497adb0: NoMatch  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 101 used, 39 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 92 total, 31 informative; margin 0.300
+  time: retrieval 1977 µs, analysis 709888 µs, ranking 227231 µs, total 945545 µs
+  #1  id 37125   0x4163ac0 len 62877 NoMatch  score 0.389 (intrinsic 0.389, coverage 0.81) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.06 normalized_ngrams=0.72 normalized_bag=0.95 edit_distance:Unsupported cfg_shape=0.45 branches=1.00 loops=0.20 dataflow=0.64 strings=0.69 imports=1.00* fields:Missing constants=0.48 calls=0.55 vtable=0.00 context:Missing   (* = did not contribute)
+      + StringAnchor [Strong] 29 rare string(s) shared, 27 exclusive in the target
+      + ImportAnchor [Weak] 1 rare import(s) shared
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      - StructuralConflict [Weak] 50 vs 35 loops
+      = best score 0.39 is below the acceptance threshold 0.40
+  #2  id 438633  0xbfea590 len 71752 Rejected  score 0.090 (intrinsic 0.090, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.01 normalized_ngrams=0.29 normalized_bag=0.71 edit_distance:Unsupported cfg_shape=0.07 branches=1.00 loops=0.19 dataflow=0.30 strings=0.00 imports=0.14* fields=0.00 constants=0.18 calls=0.17 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 30 rare strings, none of them in the candidate, which references 88 others
+      - StructuralConflict [Weak] 50 vs 33 loops
+      = fatal contradiction: the query owns 30 rare strings, none of them in the candidate, which references 88 others
+  #3  id 473595  0xcc54c30 len 48600 NoMatch  score 0.090 (intrinsic 0.090, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.30 normalized_bag=0.78 edit_distance:Unsupported cfg_shape=0.11 branches=0.60 loops=0.14 dataflow=0.27 strings=0.00 imports=0.11* fields=0.00 constants=0.18 calls=0.24 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Moderate] 30 rare string(s) of the query are absent from the candidate
+      - StructuralConflict [Weak] 50 vs 7 loops
+      = outranked
+
+### ServerInstance::start (0xa136140) -> NoMatch  [23 ms wall]
+query #308530 @ 0xa136140: NoMatch  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 4 used, 3 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 5 total, 0 informative; margin 0.017
+  time: retrieval 138 µs, analysis 19556 µs, ranking 3048 µs, total 23495 µs
+  #1  id 592440  0xfb050f0 len 504   NoMatch  score 0.328 (intrinsic 0.328, coverage 0.91) reciprocal Some(false)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.06 normalized_ngrams=0.33 normalized_bag=0.59 edit_distance=0.45* cfg_shape=0.16 branches=0.60 loops=0.50 dataflow=0.33 strings=1.00 imports=0.29* fields=0.00 constants=0.22 calls=0.33 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Weak] another function of the source build is a better match for this candidate
+      = best score 0.33 is below the acceptance threshold 0.40
+  #2  id 511026  0xd91d3a0 len 1187  NoMatch  score 0.312 (intrinsic 0.312, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.27 normalized_bag=0.54 edit_distance=0.33* cfg_shape=0.12 branches=0.14 loops=0.50 dataflow=0.26 strings=1.00 imports=0.24* fields=0.00 constants=0.21 calls=0.40 vtable=0.00 context:Missing   (* = did not contribute)
+      = outranked
+  #3  id 348684  0xa688c00 len 397   NoMatch  score 0.307 (intrinsic 0.307, coverage 0.90) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.06 normalized_ngrams=0.43 normalized_bag=0.49 edit_distance=0.48* cfg_shape=0.28 branches=0.00 loops:Missing dataflow=0.20 strings=1.00 imports=0.61* fields=0.00 constants=0.12 calls=0.50 vtable=0.00 context:Missing   (* = did not contribute)
+      = outranked
+
+### server thread entry (0xa16e250) -> Candidate  [135 ms wall]
+query #309456 @ 0xa16e250: Candidate  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 16 used, 10 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 16 total, 4 informative; margin 0.447
+  time: retrieval 393 µs, analysis 94206 µs, ranking 37504 µs, total 135548 µs
+  #1  id 349233  0xa6a6000 len 4829  Candidate  score 0.577 (intrinsic 0.577, coverage 0.91) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.17 normalized_ngrams=0.90 normalized_bag=0.92 edit_distance=0.85* cfg_shape=0.50 branches=1.00 loops=0.67 dataflow=0.71 strings=1.00 imports=1.00* fields=0.75 constants=0.79 calls=0.69 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.90
+      + StringAnchor [Strong] 3 rare string(s) shared, 3 exclusive in the target
+      + ImportAnchor [Weak] 1 rare import(s) shared
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      - StructuralConflict [Weak] 2 vs 4 loops
+      = score 0.58, 3 independent observation(s), margin 0.45
+  #2  id 520212  0xdce2a70 len 4411  Rejected  score 0.171 (intrinsic 0.171, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.27 normalized_bag=0.56 edit_distance=0.23* cfg_shape=0.08 branches=0.60 loops=1.00 dataflow=0.17 strings=0.00 imports=0.64* fields=0.60 constants=0.27 calls=0.37 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 3 rare strings, none of them in the candidate, which references 27 others
+      = fatal contradiction: the query owns 3 rare strings, none of them in the candidate, which references 27 others
+  #3  id 348695  0xa68c9f0 len 4621  NoMatch  score 0.130 (intrinsic 0.130, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.05 normalized_ngrams=0.31 normalized_bag=0.66 edit_distance=0.34* cfg_shape=0.10 branches=0.14 loops=0.75 dataflow=0.36 strings=0.00 imports=0.48* fields=0.03 constants=0.36 calls=0.40 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Moderate] 3 rare string(s) of the query are absent from the candidate
+      = outranked
+
+### Minecraft::update (0xb37fe20) -> Candidate  [154 ms wall]
+query #376642 @ 0xb37fe20: Candidate  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 15 used, 7 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 8 total, 2 informative; margin 0.468
+  time: retrieval 264 µs, analysis 115305 µs, ranking 35083 µs, total 154131 µs
+  #1  id 383574  0xb0d3fa0 len 5319  Candidate  score 0.561 (intrinsic 0.561, coverage 0.91) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.34 normalized_ngrams=0.90 normalized_bag=0.97 edit_distance=0.92* cfg_shape=0.87 branches=1.00 loops=1.00 dataflow=1.00 strings=1.00 imports=1.00* fields=0.09 constants=0.89 calls=0.62 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.90
+      + CfgMatch [Weak] CFG refinement similarity 0.87
+      + StringAnchor [Strong] 2 rare string(s) shared, 2 exclusive in the target
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      = score 0.56, 2 independent observation(s), margin 0.47
+  #2  id 349233  0xa6a6000 len 4829  Rejected  score 0.152 (intrinsic 0.152, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.04 normalized_ngrams=0.35 normalized_bag=0.82 edit_distance=0.31* cfg_shape=0.13 branches=0.33 loops=0.62 dataflow=0.49 strings=0.14 imports=0.20* fields=0.00 constants=0.24 calls=0.33 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 2 rare strings, none of them in the candidate, which references 3 others
+      - StructuralConflict [Weak] 7 vs 4 loops
+      = fatal contradiction: the query owns 2 rare strings, none of them in the candidate, which references 3 others
+  #3  id 473731  0xcc6c9d0 len 9908  Rejected  score 0.108 (intrinsic 0.108, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.02 normalized_ngrams=0.28 normalized_bag=0.49 edit_distance:Unsupported cfg_shape=0.07 branches=0.00 loops=0.28 dataflow=0.12 strings=0.14 imports=0.54* fields=0.00 constants=0.20 calls=0.15 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 2 rare strings, none of them in the candidate, which references 3 others
+      - StructuralConflict [Weak] 7 vs 22 loops
+      = fatal contradiction: the query owns 2 rare strings, none of them in the candidate, which references 3 others
+
+### Level::tick (0xce2e340) -> Candidate  [55 ms wall]
+query #468027 @ 0xce2e340: Candidate  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 12 used, 3 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 9 total, 2 informative; margin 0.525
+  time: retrieval 343 µs, analysis 37475 µs, ranking 14594 µs, total 55830 µs
+  #1  id 473730  0xcc6c4c0 len 1288  Candidate  score 0.616 (intrinsic 0.616, coverage 0.91) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.38 normalized_ngrams=0.97 normalized_bag=0.99 edit_distance=0.99* cfg_shape=1.00 branches=1.00 loops=1.00 dataflow=1.00 strings=1.00 imports=1.00* fields=0.33 constants=1.00 calls=0.47 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.97
+      + CfgMatch [Moderate] identical CFG fingerprint
+      + StringAnchor [Moderate] 2 rare string(s) shared, 1 exclusive in the target
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      = score 0.62, 2 independent observation(s), margin 0.52
+  #2  id 194946  0x7508810 len 1543  NoMatch  score 0.092 (intrinsic 0.092, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.01 normalized_ngrams=0.11 normalized_bag=0.62 edit_distance=0.20* cfg_shape=0.09 branches=0.60 loops=1.00 dataflow=0.24 strings=0.00 imports=0.38* fields=0.00 constants=0.23 calls=0.27 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Weak] one side has atomic instructions and the other does not
+      = outranked
+  #3  id 412490  0xb843880 len 1805  NoMatch  score 0.090 (intrinsic 0.090, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.01 normalized_ngrams=0.16 normalized_bag=0.60 edit_distance=0.26* cfg_shape=0.13 branches=0.60 loops=1.00 dataflow=0.38 strings=0.00 imports=0.38* fields=0.00 constants=0.17 calls=0.21 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Weak] one side has atomic instructions and the other does not
+      = outranked
+
+### CommandRegistry ctor (0xa0c8160) -> Candidate  [1035 ms wall]
+query #307655 @ 0xa0c8160: Candidate  (scores order candidates; they are not probabilities)
+  stages: exact 0 | retrieved 256 (keys 74 used, 33 ubiquitous skipped) | analysed 24 | reported 10
+  anchors: 31 total, 7 informative; margin 0.560
+  time: retrieval 1574 µs, analysis 780267 µs, ranking 248501 µs, total 1035283 µs
+  #1  id 347078  0xa5d29c0 len 93293 Candidate  score 0.648 (intrinsic 0.648, coverage 0.91) reciprocal Some(true)  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.09 normalized_ngrams=0.96 normalized_bag=0.99 edit_distance:Unsupported cfg_shape=0.95 branches=1.00 loops=0.75 dataflow=0.93 strings=1.00 imports=1.00* fields=1.00 constants=1.00 calls=1.00 vtable=0.00 context:Missing   (* = did not contribute)
+      + NormalizedInstructionMatch [Moderate] normalized 3-gram similarity 0.96
+      + CfgMatch [Weak] CFG refinement similarity 0.95
+      + FieldAccessMatch [Weak] 80 field accesses, similarity 1.00
+      + StringAnchor [Strong] 7 rare string(s) shared, 5 exclusive in the target
+      + ReciprocalMatch [Weak] the query is also this function's best match in the source build
+      = score 0.65, 2 independent observation(s), margin 0.56
+  #2  id 347275  0xa60acd0 len 33133 NoMatch  score 0.088 (intrinsic 0.088, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.01 normalized_ngrams=0.30 normalized_bag=0.36 edit_distance:Unsupported cfg_shape=0.08 branches=0.00 loops=0.28 dataflow=0.16 strings=0.14 imports=0.48* fields=0.00 constants=0.10 calls=0.38 vtable=0.00 context:Missing   (* = did not contribute)
+      + StringAnchor [Moderate] 2 rare string(s) shared, 0 exclusive in the target
+      - StructuralConflict [Weak] 82 vs 67 loops
+      = outranked
+  #3  id 37125   0x4163ac0 len 62877 Rejected  score 0.071 (intrinsic 0.071, coverage 0.91) reciprocal None  completeness Partial/Partial
+      raw_bytes=0.00* byte_wildcards=0.01 normalized_ngrams=0.25 normalized_bag=0.63 edit_distance:Unsupported cfg_shape=0.06 branches=0.60 loops=0.51 dataflow=0.26 strings=0.00 imports=0.09* fields=0.00 constants=0.09 calls=0.25 vtable=0.00 context:Missing   (* = did not contribute)
+      - StructuralConflict [Fatal] the query owns 7 rare strings, none of them in the candidate, which references 40 others
+      - StructuralConflict [Weak] 82 vs 35 loops
+      = fatal contradiction: the query owns 7 rare strings, none of them in the candidate, which references 40 others
+
+== pseudo-truth: byte-identical unique pairs, raw channel off (300 sampled)
+pairs 60 | retrieval recall 70.0% | top1 70.0% top5 70.0% | accepted 42 (correct 42) | ambiguous 0.0% | mean 3131 µs/query
+
+peak RSS 1295 MiB

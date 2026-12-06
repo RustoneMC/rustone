@@ -1,0 +1,65 @@
+{
+  "db_bytes": 105453603,
+  "db_files": 3,
+  "executable": "/home/santoz/bds/bedrock_server",
+  "operations": {
+    "full_analysis_and_db_write": {
+      "max_ms": 2408.035548,
+      "median_ms": 2130.866942,
+      "min_ms": 2011.722077,
+      "runs": 5
+    },
+    "full_analysis_from_db": {
+      "max_ms": 179.997543,
+      "median_ms": 151.23103500000002,
+      "min_ms": 144.121666,
+      "runs": 5
+    },
+    "full_analysis_no_db": {
+      "max_ms": 2172.672549,
+      "median_ms": 2043.065156,
+      "min_ms": 1763.910557,
+      "runs": 5
+    },
+    "function_recovery": {
+      "max_ms": 98.81837999999999,
+      "median_ms": 86.786118,
+      "min_ms": 72.053834,
+      "runs": 5
+    },
+    "parse_and_hash": {
+      "max_ms": 173.66621199999997,
+      "median_ms": 163.870323,
+      "min_ms": 137.776329,
+      "runs": 5
+    },
+    "rtti_and_vtables": {
+      "max_ms": 517.507532,
+      "median_ms": 464.417349,
+      "min_ms": 414.37252800000005,
+      "runs": 5
+    },
+    "sha256": {
+      "max_ms": 154.539572,
+      "median_ms": 140.519332,
+      "min_ms": 121.72865200000001,
+      "runs": 5
+    },
+    "symbols_stage": {
+      "max_ms": 506.31682099999995,
+      "median_ms": 492.720847,
+      "min_ms": 424.761672,
+      "runs": 5
+    },
+    "xref_index": {
+      "max_ms": 629.268367,
+      "median_ms": 547.1780229999999,
+      "min_ms": 443.624098,
+      "runs": 5
+    }
+  },
+  "os_page_cache": "warm",
+  "peak_rss_mib": 1773.8125,
+  "repetitions": 5,
+  "threads": 4
+}

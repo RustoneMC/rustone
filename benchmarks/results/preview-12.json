@@ -1,0 +1,65 @@
+{
+  "db_bytes": 64854695,
+  "db_files": 3,
+  "executable": "/tmp/claude-1000/s/433767537505/scratchpad/cache/executables/ea7cb2409a8c3613/bedrock_server",
+  "operations": {
+    "full_analysis_and_db_write": {
+      "max_ms": 1624.727264,
+      "median_ms": 1559.6992859999998,
+      "min_ms": 1372.440286,
+      "runs": 5
+    },
+    "full_analysis_from_db": {
+      "max_ms": 165.821618,
+      "median_ms": 163.17137400000001,
+      "min_ms": 138.54826500000001,
+      "runs": 5
+    },
+    "full_analysis_no_db": {
+      "max_ms": 1507.994507,
+      "median_ms": 1353.001641,
+      "min_ms": 1234.530863,
+      "runs": 5
+    },
+    "function_recovery": {
+      "max_ms": 90.034003,
+      "median_ms": 85.058757,
+      "min_ms": 82.259109,
+      "runs": 5
+    },
+    "parse_and_hash": {
+      "max_ms": 160.529499,
+      "median_ms": 155.493462,
+      "min_ms": 144.065811,
+      "runs": 5
+    },
+    "rtti_and_vtables": {
+      "max_ms": 19.627087000000003,
+      "median_ms": 18.617113,
+      "min_ms": 16.713201,
+      "runs": 5
+    },
+    "sha256": {
+      "max_ms": 140.357023,
+      "median_ms": 139.56502400000002,
+      "min_ms": 127.00430800000001,
+      "runs": 5
+    },
+    "symbols_stage": {
+      "max_ms": 409.078029,
+      "median_ms": 359.554603,
+      "min_ms": 336.702409,
+      "runs": 5
+    },
+    "xref_index": {
+      "max_ms": 421.870302,
+      "median_ms": 412.46160100000003,
+      "min_ms": 366.242549,
+      "runs": 5
+    }
+  },
+  "os_page_cache": "warm",
+  "peak_rss_mib": 1504.484375,
+  "repetitions": 5,
+  "threads": 12
+}
