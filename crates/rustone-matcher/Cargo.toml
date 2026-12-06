@@ -1,0 +1,48 @@
+[package]
+name = "rustone-matcher"
+description = "Explainable hybrid function matcher: candidate index, multi-stage ranking, contextual propagation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# fixture builds and the evaluation harness (compiles C/C++ sources with GCC)
+corpus = ["rustone-core/testing"]
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+rustone-functions.workspace = true
+rustone-disasm.workspace = true
+rustone-xrefs.workspace = true
+rustone-rtti.workspace = true
+rustone-evidence.workspace = true
+rustone-cfg.workspace = true
+rustone-ir.workspace = true
+rustone-semantic.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rayon.workspace = true
+iced-x86.workspace = true
+
+[dev-dependencies]
+rustone-core = { workspace = true, features = ["testing"] }
+tempfile.workspace = true
+
+[[example]]
+name = "eval_corpus"
+required-features = ["corpus"]
+
+[[example]]
+name = "calibrate"
+required-features = ["corpus"]
+
+[[example]]
+name = "bds_match"

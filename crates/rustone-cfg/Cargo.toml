@@ -1,0 +1,24 @@
+[package]
+name = "rustone-cfg"
+description = "Control-flow graphs per function (with proven jump tables and honest incompleteness) and a compact whole-binary call graph"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+rustone-disasm.workspace = true
+rustone-functions.workspace = true
+rustone-xrefs.workspace = true
+rustone-ir.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+rustone-core = { workspace = true, features = ["testing"] }

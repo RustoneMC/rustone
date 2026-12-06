@@ -1,0 +1,30 @@
+[package]
+name = "rustone-semantic"
+description = "Per-function semantic analysis: dataflow, conservative normalization and versioned fingerprints"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+rustone-binary.workspace = true
+rustone-functions.workspace = true
+rustone-disasm.workspace = true
+rustone-ir.workspace = true
+rustone-cfg.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+rustone-core = { workspace = true, features = ["testing"] }
+rustone-xrefs.workspace = true
+rustone-ir.workspace = true
+tempfile.workspace = true

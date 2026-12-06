@@ -1,0 +1,15 @@
+[package]
+name = "rustone-ir"
+description = "A compact intermediate representation of x86-64 instructions: registers, flags, memory and control effects, with unknown operations kept explicit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-disasm.workspace = true
+serde.workspace = true
