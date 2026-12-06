@@ -1,0 +1,36 @@
+{
+  "analysis": null,
+  "build": {
+    "architecture": "x86_64",
+    "channel": "preview",
+    "executable_sha256": null,
+    "platform": "windows",
+    "version": "1.27.0.20"
+  },
+  "changes": [
+    "discovered"
+  ],
+  "event": "preview_discovered",
+  "evidence": [
+    {
+      "detail": "size published by the origin",
+      "kind": "published_size",
+      "new": "105341625",
+      "old": null
+    },
+    {
+      "detail": "availability when first seen",
+      "kind": "availability",
+      "new": "available",
+      "old": null
+    }
+  ],
+  "id": "evt_6479531f867e1714506c2c0a9d2580a4",
+  "observed_at": "2026-12-06T16:28:25Z",
+  "previous_build": null,
+  "schema_version": 1,
+  "source": {
+    "id": "minecraft-services-download-links",
+    "url": "https://www.minecraft.net/bedrockdedicatedserver/bin-win-preview/bedrock-server-1.27.0.20.zip"
+  }
+}

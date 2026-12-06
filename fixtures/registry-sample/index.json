@@ -1,0 +1,19 @@
+{
+  "channels": {
+    "preview": "channels/preview.json",
+    "release": "channels/release.json"
+  },
+  "counts": {
+    "builds": 4,
+    "compatibility": 0,
+    "releases": 2
+  },
+  "format": "rustone-bedrock-data-registry",
+  "paths": {
+    "builds": "builds/{executable_sha256}.json",
+    "compatibility": "compatibility/{executable_sha256}.json",
+    "keys": "keys/trusted.json",
+    "releases": "releases/{version}.json"
+  },
+  "schema_version": 1
+}

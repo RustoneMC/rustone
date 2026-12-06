@@ -1,0 +1,906 @@
+{
+ "c": {
+  "md_100_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_101_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_102_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_103_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_104_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_105_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_106_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_107_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_108_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_109_field": {
+   "fate": "modified",
+   "kind": "field"
+  },
+  "md_10_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_110_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_111_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_112_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_113_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_114_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_115_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_116_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_117_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_118_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_119_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_11_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_120_call": {
+   "fate": "modified",
+   "kind": "call"
+  },
+  "md_121_field": {
+   "fate": "removed",
+   "kind": "field"
+  },
+  "md_122_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_123_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_124_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_125_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_126_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_127_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_128_call": {
+   "fate": "removed",
+   "kind": "call"
+  },
+  "md_129_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_12_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_130_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_131_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_132_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_133_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_134_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_135_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_136_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_137_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_138_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_139_loop": {
+   "fate": "removed",
+   "kind": "loop"
+  },
+  "md_13_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_140_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_141_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_142_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_143_loop": {
+   "fate": "removed",
+   "kind": "loop"
+  },
+  "md_144_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_145_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_146_imp": {
+   "fate": "modified",
+   "kind": "imp"
+  },
+  "md_147_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_148_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_149_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_14_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_150_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_151_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_152_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_153_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_154_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_155_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_156_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_157_branchy": {
+   "fate": "modified",
+   "kind": "branchy"
+  },
+  "md_158_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_159_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_15_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_160_branchy": {
+   "fate": "removed",
+   "kind": "branchy"
+  },
+  "md_161_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_162_branchy": {
+   "fate": "removed",
+   "kind": "branchy"
+  },
+  "md_163_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_164_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_165_loop": {
+   "fate": "removed",
+   "kind": "loop"
+  },
+  "md_166_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_167_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_168_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_169_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_16_str": {
+   "fate": "modified",
+   "kind": "str"
+  },
+  "md_170_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_171_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_172_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_173_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_174_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_175_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_176_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_177_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_178_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_179_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_17_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_180_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_181_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_182_dup": {
+   "fate": "same",
+   "kind": "dup"
+  },
+  "md_183_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_184_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_185_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_186_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_187_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_188_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_189_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_18_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_190_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_191_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_192_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_193_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_194_twin": {
+   "fate": "same",
+   "kind": "twin"
+  },
+  "md_195_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_196_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_197_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_198_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_199_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_19_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_1_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_200_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_201_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_202_added": {
+   "fate": "added",
+   "kind": "added"
+  },
+  "md_20_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_21_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_22_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_23_small": {
+   "fate": "modified",
+   "kind": "small"
+  },
+  "md_24_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_25_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_26_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_27_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_28_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_29_small": {
+   "fate": "modified",
+   "kind": "small"
+  },
+  "md_2_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_30_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_31_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_32_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_33_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_34_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_35_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_36_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_37_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_38_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_39_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_3_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_40_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_41_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_42_field": {
+   "fate": "modified",
+   "kind": "field"
+  },
+  "md_43_small": {
+   "fate": "modified",
+   "kind": "small"
+  },
+  "md_44_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_45_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_46_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_47_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_48_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_49_field": {
+   "fate": "removed",
+   "kind": "field"
+  },
+  "md_4_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_50_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_51_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_52_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_53_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_54_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_55_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_56_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_57_loop": {
+   "fate": "removed",
+   "kind": "loop"
+  },
+  "md_58_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_59_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_5_call": {
+   "fate": "same",
+   "kind": "call"
+  },
+  "md_60_imp": {
+   "fate": "modified",
+   "kind": "imp"
+  },
+  "md_61_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_62_branchy": {
+   "fate": "removed",
+   "kind": "branchy"
+  },
+  "md_63_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_64_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_65_sw": {
+   "fate": "same",
+   "kind": "sw"
+  },
+  "md_66_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_67_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_68_loop": {
+   "fate": "modified",
+   "kind": "loop"
+  },
+  "md_69_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_6_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_70_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_71_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_72_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_73_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_74_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_75_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_76_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_77_call": {
+   "fate": "removed",
+   "kind": "call"
+  },
+  "md_78_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_79_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_7_branchy": {
+   "fate": "removed",
+   "kind": "branchy"
+  },
+  "md_80_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_81_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_82_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_83_imp": {
+   "fate": "same",
+   "kind": "imp"
+  },
+  "md_84_branchy": {
+   "fate": "same",
+   "kind": "branchy"
+  },
+  "md_85_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_86_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_87_field": {
+   "fate": "same",
+   "kind": "field"
+  },
+  "md_88_field": {
+   "fate": "modified",
+   "kind": "field"
+  },
+  "md_89_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_8_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_90_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_91_arith": {
+   "fate": "modified",
+   "kind": "arith"
+  },
+  "md_92_branchy": {
+   "fate": "removed",
+   "kind": "branchy"
+  },
+  "md_93_str": {
+   "fate": "same",
+   "kind": "str"
+  },
+  "md_94_small": {
+   "fate": "same",
+   "kind": "small"
+  },
+  "md_95_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_96_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_97_arith": {
+   "fate": "same",
+   "kind": "arith"
+  },
+  "md_98_field": {
+   "fate": "removed",
+   "kind": "field"
+  },
+  "md_99_loop": {
+   "fate": "same",
+   "kind": "loop"
+  },
+  "md_9_call": {
+   "fate": "same",
+   "kind": "call"
+  }
+ },
+ "cxx": {
+  "Cd0x453::vm0_0": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd0x453::vm0_1": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd0x453::vm0_2": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd1x322::vm1_0": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd1x322::vm1_1": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd1x322::vm1_2": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd2x354::vm2_0": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd2x354::vm2_1": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd2x354::vm2_2": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd3x568::vm3_0": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd3x568::vm3_1": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd3x568::vm3_2": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd4x654::vm4_0": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd4x654::vm4_1": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "Cd4x654::vm4_2": {
+   "fate": "same",
+   "kind": "virtual"
+  },
+  "tmpl_d<11>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<20>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<23>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<30>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<5>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<7>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<8>": {
+   "fate": "same",
+   "kind": "template"
+  },
+  "tmpl_d<9>": {
+   "fate": "same",
+   "kind": "template"
+  }
+ }
+}

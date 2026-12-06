@@ -1,0 +1,42 @@
+{
+  "analysis": null,
+  "build": {
+    "architecture": "x86_64",
+    "channel": "preview",
+    "executable_sha256": "8e126a05a241919219c91bd3d917c2cc500ebf072d7888cfc88dd2c3658ff5db",
+    "platform": "linux",
+    "version": "1.27.0.20"
+  },
+  "changes": [
+    "recorded"
+  ],
+  "event": "build_discovered",
+  "evidence": [
+    {
+      "detail": "computed by Rustone",
+      "kind": "executable_sha256",
+      "new": "8e126a05a241919219c91bd3d917c2cc500ebf072d7888cfc88dd2c3658ff5db",
+      "old": null
+    },
+    {
+      "detail": "computed by Rustone",
+      "kind": "archive_sha256",
+      "new": "ea7cb2409a8c3613f0fcd3a9dde3cbd02a59b5db27d9991a7f5f7eb293e0583e",
+      "old": null
+    },
+    {
+      "detail": "from the executable",
+      "kind": "build_id",
+      "new": "a128aa4d9ec9059725ffb648c7c799c81cbe2445",
+      "old": null
+    }
+  ],
+  "id": "evt_c776f50df997ff44792a8525985ff3ab",
+  "observed_at": "2026-12-06T16:28:45Z",
+  "previous_build": null,
+  "schema_version": 1,
+  "source": {
+    "id": "minecraft-services-download-links",
+    "url": "https://www.minecraft.net/bedrockdedicatedserver/bin-linux-preview/bedrock-server-1.27.0.20.zip"
+  }
+}

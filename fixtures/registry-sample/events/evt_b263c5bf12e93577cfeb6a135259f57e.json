@@ -1,0 +1,42 @@
+{
+  "analysis": null,
+  "build": {
+    "architecture": "x86_64",
+    "channel": "release",
+    "executable_sha256": "dba89ef48dfd54b26ecaaff2554bfb0f06008a37a1645285c42d2fd62f409887",
+    "platform": "linux",
+    "version": "1.26.66.1"
+  },
+  "changes": [
+    "recorded"
+  ],
+  "event": "build_discovered",
+  "evidence": [
+    {
+      "detail": "computed by Rustone",
+      "kind": "executable_sha256",
+      "new": "dba89ef48dfd54b26ecaaff2554bfb0f06008a37a1645285c42d2fd62f409887",
+      "old": null
+    },
+    {
+      "detail": "computed by Rustone",
+      "kind": "archive_sha256",
+      "new": "e87bcd95bec5cc34b065ca956825c6abb7a0c356ae79408302845069cecaa6bf",
+      "old": null
+    },
+    {
+      "detail": "from the executable",
+      "kind": "build_id",
+      "new": "5c51eac8c55341d7defb1b7cdd419a8be5f49a4c",
+      "old": null
+    }
+  ],
+  "id": "evt_b263c5bf12e93577cfeb6a135259f57e",
+  "observed_at": "2026-12-06T16:28:35Z",
+  "previous_build": null,
+  "schema_version": 1,
+  "source": {
+    "id": "minecraft-services-download-links",
+    "url": "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.26.66.1.zip"
+  }
+}

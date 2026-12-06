@@ -1,0 +1,42 @@
+{
+  "analysis": null,
+  "build": {
+    "architecture": "x86_64",
+    "channel": "release",
+    "executable_sha256": "3ced9e27c540849661fd7d56f4169a493e91a01096fb5b1e3cb9bb7da2277c16",
+    "platform": "windows",
+    "version": "1.26.66.1"
+  },
+  "changes": [
+    "recorded"
+  ],
+  "event": "build_discovered",
+  "evidence": [
+    {
+      "detail": "computed by Rustone",
+      "kind": "executable_sha256",
+      "new": "3ced9e27c540849661fd7d56f4169a493e91a01096fb5b1e3cb9bb7da2277c16",
+      "old": null
+    },
+    {
+      "detail": "computed by Rustone",
+      "kind": "archive_sha256",
+      "new": "29b3fa28cc509cc11034f42d6be5e979263f7984f06fb465b4c42e3102e1d6ff",
+      "old": null
+    },
+    {
+      "detail": "from the executable",
+      "kind": "build_id",
+      "new": "55601369814726cb4c4c44205044422e-1",
+      "old": null
+    }
+  ],
+  "id": "evt_891e271a2adedcc4cca7a3aae24c0de7",
+  "observed_at": "2026-12-06T16:28:42Z",
+  "previous_build": null,
+  "schema_version": 1,
+  "source": {
+    "id": "minecraft-services-download-links",
+    "url": "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.66.1.zip"
+  }
+}
