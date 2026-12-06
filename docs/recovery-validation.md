@@ -30,8 +30,7 @@ exceeded on this fixture only.
 | preview 1.27.0.20 | 594 581 / 360 | 594 586 / 361 | 520 062 / 52 953 |
 
 * With unwind the advanced engine adds 5 starts (6 on the preview) and changes no length. Time is
-  **2–3×** Foundation, above the ≤2× target (the figure includes xref and RTTI passes that the
-  Foundation number does not repeat equally); not fixed.
+  **2–3×** Foundation, above the ≤2× target; not fixed.
 * Without unwind 52 k candidates are *not* claimed functions; ~12.5% of reference starts are
   not confirmed, and 1 711 common starts have a different length (traversal vs FDE), which means
   the no-unwind boundaries are not reliable on real code. The machine was loaded (load 6–8).

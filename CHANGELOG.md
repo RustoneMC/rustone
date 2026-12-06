@@ -71,3 +71,8 @@ Server (Linux) as the reference target. Nothing is executed, hooked or injected.
 
 See [docs/limitations.md](docs/limitations.md). In short: static only, ABI unverified, four command
 symbols unresolved, no Clang measurements yet, workflows not yet run.
+
+## Unreleased (v0.0.2 work in progress; workspace version stays 0.0.1)
+
+* Advanced function recovery without unwind metadata, thunk intelligence, code ownership and
+  conflicts (`rustone_functions::recovery`, `thunks`); light decoder in `rustone-disasm`.
