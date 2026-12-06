@@ -1,0 +1,15 @@
+[package]
+name = "rustone-evidence"
+description = "Evidence model: what supports an identification, how independent it is, and the rules that decide"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+serde.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "rustone-disasm"
+description = "x86-64 decoding: structured instructions, on-demand and streaming"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+iced-x86.workspace = true
+serde.workspace = true

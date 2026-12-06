@@ -1,0 +1,23 @@
+[package]
+name = "rustone-binary"
+description = "ELF64 loader: bounds-checked image, address translation, relocations, dynamic symbols"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rustone-core.workspace = true
+object.workspace = true
+memmap2.workspace = true
+serde.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+rustone-core = { workspace = true, features = ["testing"] }
