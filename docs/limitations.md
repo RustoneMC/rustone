@@ -137,3 +137,12 @@ more flattering form.
 * Normalization does not absorb instruction reordering (only the order-insensitive bag component does); safe
   def-use reordering was **not** implemented.
 * Not wired into the CLI or the cache; matcher evidence never reaches `StaticVerified`.
+
+## Advanced recovery (v0.0.2, stage 2.4)
+
+* Tuned on one GCC fixture; no independent evaluation corpus; Clang not run.
+* No-unwind real-BDS boundaries disagree with FDE lengths for ~1 700 starts; candidates are many.
+* `this`-adjust deltas are not verified against IR/semantic; no evidence-engine bridge yet; the
+  matcher is not consulted.
+* With-unwind advanced time is 2–3× Foundation (target was ≤2×).
+* Assembly fixtures, jump-table variety and cold/discontinuous cases were not added.

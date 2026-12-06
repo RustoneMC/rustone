@@ -1,0 +1,23 @@
+loadavg 7.80 5.39 4.09 9/1412 2717861
+opened in 0.26 s, RSS 273 MiB
+
+== foundation: 1.31 s (full pipeline incl. xrefs/rtti where used), RSS 386 MiB (before 273), peak 551 MiB
+  confirmed 594581 candidates 360 thunks(adjustors) 38479
+
+== advanced: 4.45 s (full pipeline incl. xrefs/rtti where used), RSS 793 MiB (before 386), peak 1004 MiB
+  confirmed 594586 candidates 361 thunks(adjustors) 7398
+  rounds 2 traces 365 instructions 391 seeds 594957 refs 4264345
+  status {"candidate": 361, "confirmed": 594586}
+  conflicts 0 interior 468 rejected 10 retraced 0 budget_exhausted false cancelled false
+
+== nounwind: 12.45 s (full pipeline incl. xrefs/rtti where used), RSS 1261 MiB (before 793), peak 1373 MiB
+  confirmed 520062 candidates 52953 thunks(adjustors) 7350
+  rounds 15 traces 572368 instructions 42299627 seeds 571754 refs 4111547
+  status {"ambiguous": 739, "candidate": 52953, "confirmed": 520062}
+  conflicts 4688 interior 887 rejected 3309 retraced 0 budget_exhausted false cancelled false
+
+== advanced vs foundation: new 6, missing 0; of 594941 common: same length 594581, different 0, one unknown 360; reference-confirmed starts re-found as confirmed: 594581/594581 (100.00%); times 4.45s vs 1.31s
+
+== nounwind vs foundation: new 299, missing 22225; of 572716 common: same length 420015, different 1763, one unknown 150938; reference-confirmed starts re-found as confirmed: 519857/594581 (87.43%); times 12.45s vs 1.31s
+
+peak RSS 1373 MiB

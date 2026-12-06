@@ -26,3 +26,8 @@ Done: `rustone-ir`, `rustone-cfg`, `rustone-semantic`, `rustone-matcher` (librar
 CLI integration of the matcher (stage 2.6), cross-build propagation (v0.0.3), Clang validation, `-O0` improvements, function recovery v2 (no-unwind), thunk
 classification at -O2/-O3, RTTI diagnostics for the preview, demangling of `Tk` names, the four
 unresolved command symbols, CLI commands, cache v3, Bedrock Data semantic reports, Clang results.
+
+## After stage 2.4
+
+Independent eval corpus and Clang run; assembly fixtures; this-adjust verification via IR;
+evidence-engine bridge; performance of the with-unwind path; CLI/cache v3 (stage 2.6).

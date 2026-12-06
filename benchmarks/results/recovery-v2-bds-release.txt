@@ -1,0 +1,34 @@
+loadavg 6.00 4.38 3.62 1/1370 2707036
+opened in 0.14 s, RSS 273 MiB
+
+== advanced: 2.30 s (full pipeline incl. xrefs/rtti where used), RSS 816 MiB (before 273), peak 1049 MiB
+  confirmed 577718 candidates 356 thunks(adjustors) 8251
+  stages: metadata 0.09 s, xrefs 0.36 s, rtti 0.41 s, recovery 1.33 s
+  rounds 2 traces 360 instructions 386 seeds 578084 refs 4006207
+  status {"candidate": 356, "confirmed": 577718}
+  kinds {"import_stub": 356, "leaf": 2, "normal": 526687, "tail_call_wrapper": 28735, "thunk": 22294}
+  boundaries {"Metadata": 577713, "PartialTraversal": 356, "StartOnly": 1, "Traversal": 4}
+  thunk classes {"argument_adjusting": 165, "direct_jump": 13878, "plt_stub": 356, "tail_call_wrapper": 28735, "this_adjusting": 1958, "virtual": 6293}
+  conflicts 0 interior 476 rejected 10 retraced 0 budget_exhausted false cancelled false
+  ownership OwnershipSummary { function_bytes: 184916949, shared_bytes: 0, padding_bytes: 4657215, embedded_data_bytes: 0, unknown_bytes: 3736, conflict_bytes: 0 }
+  vtable slots given 463857
+
+== nounwind: 5.35 s (full pipeline incl. xrefs/rtti where used), RSS 1315 MiB (before 816), peak 1423 MiB
+  confirmed 505527 candidates 52339 thunks(adjustors) 8161
+  stages: metadata 0.00 s, xrefs 0.71 s, rtti 0.38 s, recovery 4.13 s
+  rounds 16 traces 557306 instructions 39215472 seeds 556776 refs 3857226
+  status {"ambiguous": 674, "candidate": 52339, "confirmed": 505527}
+  kinds {"alternate_entry": 674, "import_stub": 358, "leaf": 137231, "normal": 321105, "shared_code": 3814, "tail_call_wrapper": 63224, "thunk": 21628, "unknown": 10506}
+  boundaries {"PartialTraversal": 141341, "StartOnly": 1341, "Traversal": 415858}
+  thunk classes {"argument_adjusting": 43, "direct_jump": 13424, "plt_stub": 358, "tail_call_wrapper": 28229, "this_adjusting": 1915, "virtual": 6246}
+  conflicts 4538 interior 794 rejected 2297 retraced 0 budget_exhausted false cancelled false
+  ownership OwnershipSummary { function_bytes: 162331919, shared_bytes: 1090629, padding_bytes: 4530746, embedded_data_bytes: 0, unknown_bytes: 21624606, conflict_bytes: 0 }
+  vtable slots given 463857
+
+== nounwind vs advanced: new 261, missing 20469; of 557605 common: same length 413479, different 1711, one unknown 142415; reference-confirmed starts re-found as confirmed: 505311/577718 (87.47%); times 5.35s vs 2.30s
+
+peak RSS 1423 MiB
+
+real	0m7.975s
+user	0m16.751s
+sys	0m0.575s
